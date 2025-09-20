@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+import "../../node_modules/@fortawesome/fontawesome-free/css/all.min.css"
+import Navbar from "./_components/Navbar/Navbar";
+import { Toaster } from "@/components/ui/sonner"
+import MySessionProvider from "@/mySession/MySessionProvider";
+import CartContextProvider from "@/context/CartContext"
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "Double-A",
+  description: "Double-A E-commerce website",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
+
+      
+      <MySessionProvider>
+        
+        <CartContextProvider>
+
+        <Toaster/>
+        <Navbar/>
+        {children}
+        </CartContextProvider>
+
+      </MySessionProvider>
+      </body>
+    </html>
+  );
+}

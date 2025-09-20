@@ -1,0 +1,25 @@
+"use server"
+ import GetMyToken from "@/utitlies/GetMyToken"
+
+export default async function addToWishList(id:string){
+ const token = await GetMyToken()
+ if(!token){
+    throw new Error("please login first")
+ };
+
+const res =await fetch("https://ecommerce.routemisr.com/api/v1/wishlist",{
+    method :"POST",
+    headers :{
+        token ,
+        "content-type":"application/json"
+    },
+    body:JSON.stringify({ productId:id,})
+})
+ const payload= await res.json();
+
+ return payload
+
+
+
+
+}
